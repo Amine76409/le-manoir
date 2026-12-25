@@ -15,6 +15,8 @@ Il faut Go 1.22 ou plus récent. Pas besoin d'Internet.
 go run .
 ```
 
+Sous Windows, on peut aussi double-cliquer sur `lancer.bat`.
+
 Le navigateur s'ouvre tout seul sur http://127.0.0.1:1313. Pour arrêter : `Ctrl + C`.
 
 | Option | Effet |
@@ -27,7 +29,7 @@ Pour avoir un seul fichier à lancer : `go build -o manoir.exe .`
 
 ## Les modes
 
-- **L'ascension** : 7 pièces, de la cave au toit. Les mots s'allongent et les bougies éteintes le restent. Entre deux pièces, on choisit un objet.
+- **L'ascension** : 7 pièces, de la cave au toit. Chaque pièce a ses couleurs, les mots s'allongent et les bougies éteintes le restent. Entre deux pièces, on choisit un objet.
 - **Une nuit** : un seul mot, avec la catégorie et la difficulté de son choix.
 - **Le mot du jour** : le même pour tout le monde, une seule chance.
 - **Duel** : un ami écrit le mot en secret.
@@ -46,8 +48,18 @@ Pour avoir un seul fichier à lancer : `go build -o manoir.exe .`
 | Cercle de sel | la prochaine erreur ne compte pas |
 | Corbeau | enlève 4 mauvaises lettres |
 | Vieux journal | donne l'indice gratuitement |
+| Cloche | montre toutes les voyelles du mot |
 
 Le **mode calme** (dans les réglages) enlève le sursaut, les éclairs et les mouvements de caméra.
+
+## Au clavier
+
+| Touche | Effet |
+|---|---|
+| A à Z | jouer une lettre |
+| Entrée | écrire le mot entier |
+| 1 à 4 | utiliser un objet |
+| Échap | pause |
 
 ## On ne peut pas tricher
 
