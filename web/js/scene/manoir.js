@@ -124,6 +124,7 @@ export class Manoir {
     this.couloir.portes.forEach((p, i) => { p.but = this.nombre <= 2 + i && !this.butAube ? 0.5 + i * 0.12 : 0; });
     if (avecPeur && this.nombre < avant) {
       this.panne = 1;
+      if (!this.options.calme) for (const c of this.couloir.tableaux) c.elan = 1;
       this.secousse = this.options.calme ? 0 : 0.5;
     }
     this.maudireTableaux();
@@ -226,6 +227,10 @@ export class Manoir {
     this.couloir.portes.forEach((p) => {
       p.ouverture = vers(p.ouverture, p.but, 1.1);
       p.charniere.rotation.y = -p.ouverture;
+    });
+    this.couloir.tableaux.forEach((c, i) => {
+      c.elan = vers(c.elan, 0, 1.3);
+      c.groupe.rotation.z = c.droit + Math.sin(t * 8 + i) * c.elan * 0.16;
     });
     this.chauves.animer(t);
     this.couloir.lustre.rotation.z = Math.sin(t * 0.7) * (0.025 + peur * 0.06);

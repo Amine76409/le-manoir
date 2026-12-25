@@ -94,7 +94,7 @@ export function creerCouloir() {
       t.add(cadre);
     }
     g.add(t);
-    tableaux.push({ groupe: t, maudire: (oui) => { matiere.map = oui ? maudite : normale; } });
+    tableaux.push({ groupe: t, droit: t.rotation.z, elan: 0, maudire: (oui) => { matiere.map = oui ? maudite : normale; } });
   });
 
   // le mur du fond et sa fenêtre en ogive
