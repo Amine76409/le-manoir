@@ -376,3 +376,41 @@ export function vitrail() {
     branche(450, h, -1.7, 105, 7);
   });
 }
+
+// un rond flou : halo, fumée et poussière
+export function rondFlou() {
+  return toile(128, 128, (g) => {
+    const d = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    d.addColorStop(0, 'rgba(255,255,255,1)');
+    d.addColorStop(0.35, 'rgba(255,255,255,0.35)');
+    d.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = d;
+    g.fillRect(0, 0, 128, 128);
+  });
+}
+
+// une toile d'araignée pour les coins
+export function toileAraignee() {
+  return toile(256, 256, (g) => {
+    g.strokeStyle = 'rgba(220,220,230,0.4)';
+    g.lineWidth = 1.2;
+    const rayons = 8;
+    for (let i = 0; i < rayons; i++) {
+      const a = (i / (rayons - 1)) * (Math.PI / 2);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(Math.cos(a) * 250, Math.sin(a) * 250);
+      g.stroke();
+    }
+    for (let d = 34; d < 245; d += 26) {
+      g.beginPath();
+      for (let i = 0; i < rayons; i++) {
+        const a = (i / (rayons - 1)) * (Math.PI / 2);
+        const x = Math.cos(a) * d, y = Math.sin(a) * d;
+        if (i) g.quadraticCurveTo(Math.cos(a - 0.11) * d * 0.88, Math.sin(a - 0.11) * d * 0.88, x, y);
+        else g.moveTo(x, y);
+      }
+      g.stroke();
+    }
+  });
+}
