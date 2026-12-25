@@ -1,13 +1,16 @@
 package main
 
 import (
+	"context"
 	"embed"
+	"errors"
 	"flag"
 	"fmt"
 	"io/fs"
 	"net/http"
 	"os"
 	"os/exec"
+	"os/signal"
 	"runtime"
 	"time"
 
@@ -55,7 +58,25 @@ func lancer(port int, fichier string, navigateur bool) error {
 	}
 
 	site := &http.Server{Handler: serveur.Nouveau(coffre, pages), ReadTimeout: 10 * time.Second}
-	return site.Serve(ecoute)
+	go attendreFin(site)
+	err = site.Serve(ecoute)
+	if errors.Is(err, http.ErrServerClosed) {
+		return nil // fermé normalement
+	}
+	return err
+}
+
+// attendreFin ferme le site proprement quand on tape Ctrl + C
+func attendreFin(site *http.Server) {
+	signaux := make(chan os.Signal, 1)
+	signal.Notify(signaux, os.Interrupt)
+	<-signaux
+	fmt.Println("Les bougies s'éteignent. À bientôt !")
+	limite, annuler := context.WithTimeout(context.Background(), 2*time.Second)
+	defer annuler()
+	if err := site.Shutdown(limite); err != nil {
+		site.Close()
+	}
 }
 
 // ouvrir lance le navigateur. Si ça ne marche pas, l'adresse est déjà affichée.
