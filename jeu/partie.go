@@ -240,7 +240,7 @@ func (p *Partie) verifierVictoire(e *Evenement) {
 	e.Points += p.gagner(50 + 30*p.Bougies)
 	if p.Mode == ModeAscension && p.Piece < Pieces {
 		p.Statut = Choix
-		p.Offres = tirerObjets()
+		p.Offres = tirerObjets(p.Objets)
 		e.Fin = "piece"
 		return
 	}

@@ -33,9 +33,15 @@ func motDeLaPiece(p *Partie) Mot {
 	return choisirMot(p.Categorie, t[0], t[1], p.Vus)
 }
 
-// tirerObjets propose 3 objets différents au hasard
-func tirerObjets() []string {
+// tirerObjets propose 3 objets différents au hasard,
+// et évite ceux que le joueur porte déjà si c'est possible
+func tirerObjets(deja []string) []string {
 	reste := slices.Clone(tousLesObjets)
+	for _, objet := range deja {
+		if place := slices.Index(reste, objet); place >= 0 && len(reste) > 3 {
+			reste = slices.Delete(reste, place, place+1)
+		}
+	}
 	var offres []string
 	for len(offres) < 3 {
 		i := hasard(len(reste))

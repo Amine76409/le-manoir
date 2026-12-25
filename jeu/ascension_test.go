@@ -105,3 +105,16 @@ func TestMiroirPeutGagner(t *testing.T) {
 		t.Error("la dernière lettre donnée par le miroir doit finir le mot")
 	}
 }
+
+func TestOffresNouvelles(t *testing.T) {
+	for i := 0; i < 30; i++ {
+		for _, objet := range tirerObjets([]string{Sel, Miroir}) {
+			if objet == Sel || objet == Miroir {
+				t.Fatal("on propose d'abord des objets que le joueur n'a pas")
+			}
+		}
+		if len(tirerObjets(tousLesObjets)) != 3 {
+			t.Fatal("il faut toujours 3 objets")
+		}
+	}
+}
