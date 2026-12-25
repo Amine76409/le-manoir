@@ -26,7 +26,7 @@ func ouvrirSite(t *testing.T) visiteur {
 	if err != nil {
 		t.Fatal(err)
 	}
-	pages := fstest.MapFS{"index.html": {Data: []byte("<h1>Le Manoir</h1>")}, "js/main.js": {Data: []byte("1")}}
+	pages := fstest.MapFS{"index.html": {Data: []byte("<h1>Le Manoir</h1>")}, "js/main.js": {Data: []byte("1")}, "vendor/three.js": {Data: []byte("1")}}
 	s := httptest.NewServer(Nouveau(coffre, pages))
 	t.Cleanup(s.Close)
 	pot, _ := cookiejar.New(nil)
@@ -145,5 +145,19 @@ func TestScoresCSV(t *testing.T) {
 	_, _, texte := v.demander("GET", "/scores.csv", "")
 	if !strings.Contains(texte, "pseudo;points") || strings.Contains(texte, "\n=A1") {
 		t.Errorf("mauvais fichier : %q", texte)
+	}
+}
+
+func TestCache(t *testing.T) {
+	v := ouvrirSite(t)
+	for adresse, attendu := range map[string]string{"/vendor/three.js": "max-age=86400", "/js/main.js": "no-cache", "/api/etat": "no-cache"} {
+		rep, err := v.client.Get(v.site + adresse)
+		if err != nil {
+			t.Fatal(err)
+		}
+		rep.Body.Close()
+		if recu := rep.Header.Get("Cache-Control"); recu != attendu && rep.StatusCode == 200 {
+			t.Errorf("%s : %q au lieu de %q", adresse, recu, attendu)
+		}
 	}
 }

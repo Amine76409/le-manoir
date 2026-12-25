@@ -63,6 +63,10 @@ func proteger(suite http.Handler) http.Handler {
 		h.Set("X-Content-Type-Options", "nosniff")
 		h.Set("Referrer-Policy", "no-referrer")
 		h.Set("Cache-Control", "no-cache")
+		// la 3D et les polices ne changent jamais : le navigateur les garde une journée
+		if strings.HasPrefix(r.URL.Path, "/vendor/") || strings.HasPrefix(r.URL.Path, "/polices/") {
+			h.Set("Cache-Control", "max-age=86400")
+		}
 
 		// le jeu est seulement pour cet ordinateur
 		if !local(r.Host) {
