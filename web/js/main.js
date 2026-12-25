@@ -117,7 +117,7 @@ function reprendre() {
 async function entrer(evenement) {
   occupe = true;
   await manoir.passerPorte();
-  manoir.commencer(etat.partie.bougies);
+  manoir.commencer(etat.partie.bougies, etat.partie.piece);
   changerVue('jeu');
   // le temps passé dans la porte ne compte pas : on relance le compte à rebours
   etat = { ...(await lireEtat()), evenement };

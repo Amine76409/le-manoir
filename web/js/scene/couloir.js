@@ -10,12 +10,26 @@ export const HAUTEUR = 4.1;
 export const DEBUT = 4;
 export const FOND = -27;
 
+// papier peint, motif, tapis, bord du tapis (0 = hors de l'ascension)
+const COULEURS = {
+  0: true,
+  1: ['#38463f', 'rgba(120,150,130,0.35)', '#3c4a48', '#141c1c'], // la cave
+  2: ['#5d6a24', 'rgba(235,215,120,0.5)', '#7a5a1c', '#33230a'], // la cuisine
+  3: ['#3a2440', 'rgba(190,146,96,0.42)', '#5c0f1b', '#2a0810'], // le salon
+  4: ['#0c5a55', 'rgba(210,190,110,0.5)', '#0d5a4c', '#04211d'], // la bibliothèque
+  5: ['#8c0d18', 'rgba(20,4,8,0.6)', '#a50f1c', '#1c0206'], // la chambre rouge
+  6: ['#6e6250', 'rgba(60,48,36,0.55)', '#5a5142', '#241f17'], // le grenier
+  7: ['#123c8c', 'rgba(190,210,255,0.45)', '#17409a', '#06102c'], // le toit
+};
+
 export function creerCouloir() {
   const g = new Group();
   const longueur = DEBUT - FOND;
   const milieu = (DEBUT + FOND) / 2;
   const bois = new MeshStandardMaterial({ color: 0x2a1710, roughness: 0.6 });
   const metal = new MeshStandardMaterial({ color: 0x9a6f35, roughness: 0.35, metalness: 0.8 });
+
+  const moquette = new MeshStandardMaterial({ map: peindre.tapis(), roughness: 1 });
 
   const ajouter = (forme, matiere, x, y, z, tourX = 0, tourY = 0) => {
     const m = new Mesh(forme, matiere);
@@ -27,7 +41,7 @@ export function creerCouloir() {
   };
 
   ajouter(new PlaneGeometry(LARGEUR, longueur), new MeshStandardMaterial({ map: peindre.parquet(), roughness: 0.42 }), 0, 0, milieu, -Math.PI / 2);
-  ajouter(new PlaneGeometry(1.9, longueur), new MeshStandardMaterial({ map: peindre.tapis(), roughness: 1 }), 0, 0.012, milieu, -Math.PI / 2);
+  ajouter(new PlaneGeometry(1.9, longueur), moquette, 0, 0.012, milieu, -Math.PI / 2);
   ajouter(new PlaneGeometry(LARGEUR, longueur), new MeshStandardMaterial({ color: 0x1b1216, roughness: 1 }), 0, HAUTEUR, milieu, Math.PI / 2);
 
   const papier = new MeshStandardMaterial({ map: peindre.papierPeint(), roughness: 0.85 });
@@ -143,5 +157,16 @@ export function creerCouloir() {
   }
   g.add(lustre);
 
-  return { groupe: g, tableaux, portes, lustre, vitre };
+  // chaque pièce de l'ascension a ses couleurs, peintes la première fois qu'on y entre
+  const dejaPeintes = { 0: [papier.map, moquette.map] };
+  const decorer = (piece) => {
+    if (!COULEURS[piece]) piece = 0;
+    if (!dejaPeintes[piece]) {
+      const [mur, dore, sol, bord] = COULEURS[piece];
+      dejaPeintes[piece] = [peindre.papierPeint(mur, dore), peindre.tapis(sol, bord)];
+    }
+    [papier.map, moquette.map] = dejaPeintes[piece];
+  };
+
+  return { groupe: g, tableaux, portes, lustre, vitre, decorer };
 }

@@ -63,16 +63,16 @@ function motif(g, x, y, k) {
   }
 }
 
-export function papierPeint() {
+export function papierPeint(fond = '#3a2440', dore = 'rgba(190,146,96,0.42)') {
   const r = hasardFixe(7);
   return toile(512, 512, (g, l, h) => {
-    g.fillStyle = '#3a2440';
+    g.fillStyle = fond;
     g.fillRect(0, 0, l, h);
     for (let x = 0; x < l; x += 4) {
       g.fillStyle = `rgba(0,0,0,${0.05 + r() * 0.1})`;
       g.fillRect(x, 0, 2, h);
     }
-    g.fillStyle = 'rgba(190,146,96,0.42)';
+    g.fillStyle = dore;
     motif(g, 128, 128, 1.05);
     motif(g, 384, 384, 1.05);
     g.fillStyle = 'rgba(150,100,120,0.35)';
@@ -145,15 +145,15 @@ export function parquet() {
   }, [1.2, 7]);
 }
 
-export function tapis() {
+export function tapis(fond = '#5c0f1b', bord = '#2a0810') {
   const r = hasardFixe(11);
   return toile(256, 512, (g, l, h) => {
-    g.fillStyle = '#5c0f1b';
+    g.fillStyle = fond;
     g.fillRect(0, 0, l, h);
     g.fillStyle = '#b07a35';
     g.fillRect(14, 0, 6, h);
     g.fillRect(l - 20, 0, 6, h);
-    g.fillStyle = '#2a0810';
+    g.fillStyle = bord;
     g.fillRect(26, 0, 10, h);
     g.fillRect(l - 36, 0, 10, h);
     g.fillStyle = 'rgba(190,130,60,0.55)';

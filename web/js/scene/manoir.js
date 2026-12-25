@@ -103,7 +103,8 @@ export class Manoir {
   }
 
   // remet le décor pour une nouvelle partie
-  commencer(nombre) {
+  commencer(nombre, piece = 0) {
+    this.couloir.decorer(piece);
     this.attaque = null;
     this.butNoir = 0;
     this.butAube = 0;
