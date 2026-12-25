@@ -53,3 +53,29 @@ programmation | Ce que tu apprends avec Go
 bibliothèque | Du code déjà écrit par d'autres
 mot de passe | Azerty123 en est un très mauvais
 
+[Nature]
+mer | Salée et pleine de vagues
+loup | Il hurle à la lune
+lune | Elle change de forme chaque nuit
+orage | Compte les secondes après l'éclair
+forêt | Beaucoup d'arbres
+plage | Du sable jusque dans les chaussures
+neige | Aucun flocon n'est pareil
+renard | Roux et rusé
+volcan | Une montagne en colère
+tortue | Elle porte sa maison
+rivière | Elle finit souvent dans un fleuve
+girafe | Elle voit loin
+montagne | On en redescend plus vite
+papillon | Une chenille qui a réussi
+crocodile | Ses larmes sont fausses
+éléphant | Il n'oublie jamais
+pingouin | On le confond avec le manchot
+grenouille | Du têtard à la mare
+coquelicot | Rouge au milieu des blés
+tournesol | Il suit la lumière
+kangourou | Il a une poche et des ressorts
+arc-en-ciel | Sept couleurs après la pluie
+hippopotame | Son nom veut dire cheval de rivière
+rhinocéros | Une corne sur le nez
+
