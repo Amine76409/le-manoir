@@ -58,3 +58,29 @@ export function creerPluie(scene) {
   scene.add(m);
   return matiere.uniforms;
 }
+
+// Les rayons de lune : des voiles transparents qui partent de la fenêtre
+export function creerRayons(scene) {
+  const matiere = new ShaderMaterial({
+    transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide,
+    uniforms: { temps: { value: 0 }, force: { value: 1 }, couleur: { value: [0.42, 0.56, 1.0] } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `varying vec2 vUv; uniform float temps; uniform float force; uniform vec3 couleur;
+      void main() {
+        float a = smoothstep(0.0, 1.0, vUv.y) * smoothstep(0.0, 0.25, vUv.x) * (1.0 - smoothstep(0.75, 1.0, vUv.x));
+        a *= 0.75 + 0.25 * sin(vUv.x * 20.0 + temps * 0.4);
+        gl_FragColor = vec4(couleur, a * 0.13 * force);
+      }`,
+  });
+  const g = new Group();
+  for (const x of [-0.8, 0, 0.8]) {
+    const m = new Mesh(new PlaneGeometry(0.75, 12), matiere);
+    m.position.set(x, 1.55, FOND + 5.8);
+    m.rotation.x = -Math.PI / 2 + 0.24;
+    m.rotation.order = 'YXZ';
+    m.scale.y = -1;
+    g.add(m);
+  }
+  scene.add(g);
+  return matiere.uniforms;
+}
