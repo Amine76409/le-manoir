@@ -120,6 +120,8 @@ export class Manoir {
     const avant = this.nombre;
     this.nombre = MathUtils.clamp(nombre, 0, 6);
     this.bougies.forEach((b, i) => (i < this.nombre ? b.allumer() : b.eteindre()));
+    // les portes s'ouvrent une par une : 4 bougies, puis 3, puis 2
+    this.couloir.portes.forEach((p, i) => { p.but = this.nombre <= 2 + i && !this.butAube ? 0.5 + i * 0.12 : 0; });
     if (avecPeur && this.nombre < avant) {
       this.panne = 1;
       this.secousse = this.options.calme ? 0 : 0.5;
@@ -221,6 +223,10 @@ export class Manoir {
     this.creature.animer(t, dt, this.camera);
     this.poussiere.animer(t, dt);
     this.poussiere.matiere.opacity = 0.42 + this.aube * 0.5;
+    this.couloir.portes.forEach((p) => {
+      p.ouverture = vers(p.ouverture, p.but, 1.1);
+      p.charniere.rotation.y = -p.ouverture;
+    });
     this.chauves.animer(t);
     this.couloir.lustre.rotation.z = Math.sin(t * 0.7) * (0.025 + peur * 0.06);
     this.couloir.lustre.rotation.x = Math.sin(t * 0.53) * 0.02;

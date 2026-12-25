@@ -48,24 +48,30 @@ export function creerCouloir() {
     const porte = new Group();
     porte.position.set(x - c * 0.06, 0, z);
     porte.rotation.y = (-c * Math.PI) / 2;
+    // le battant tourne autour de sa charnière, sur le côté gauche
+    const charniere = new Group();
+    charniere.position.x = -0.65;
+    const noir = new Mesh(new PlaneGeometry(1.32, 2.75), new MeshBasicMaterial({ color: 0x020103 }));
+    noir.position.set(0, 1.37, -0.03);
+    porte.add(charniere, noir);
     const battant = new Mesh(new BoxGeometry(1.3, 2.7, 0.08), new MeshStandardMaterial({ color: 0x3a2015, roughness: 0.55 }));
-    battant.position.y = 1.35;
-    porte.add(battant);
+    battant.position.set(0.65, 1.35, 0.02);
+    charniere.add(battant);
     for (const [px, py, l, h] of [[0, 2, 0.95, 0.95], [0, 0.75, 0.95, 1.05]]) {
       const creux = new Mesh(new BoxGeometry(l, h, 0.03), bois);
-      creux.position.set(px, py, 0.05);
-      porte.add(creux);
+      creux.position.set(px + 0.65, py, 0.07);
+      charniere.add(creux);
     }
     const poignee = new Mesh(new SphereGeometry(0.055, 16, 12), metal);
-    poignee.position.set(0.52, 1.28, 0.12);
-    porte.add(poignee);
+    poignee.position.set(1.17, 1.28, 0.14);
+    charniere.add(poignee);
     for (const [px, py, l, h] of [[-0.75, 1.42, 0.18, 2.84], [0.75, 1.42, 0.18, 2.84], [0, 2.88, 1.75, 0.22]]) {
       const cadre = new Mesh(new BoxGeometry(l, h, 0.16), bois);
       cadre.position.set(px, py, 0.02);
       porte.add(cadre);
     }
     g.add(porte);
-    portes.push(porte);
+    portes.push({ charniere, ouverture: 0, but: 0 });
   }
 
   // les tableaux : chacun a une version normale et une version maudite
