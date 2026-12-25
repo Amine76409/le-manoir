@@ -144,3 +144,24 @@ export function parquet() {
     salir(g, l, h, r, 20, 0.45);
   }, [1.2, 7]);
 }
+
+export function tapis() {
+  const r = hasardFixe(11);
+  return toile(256, 512, (g, l, h) => {
+    g.fillStyle = '#5c0f1b';
+    g.fillRect(0, 0, l, h);
+    g.fillStyle = '#b07a35';
+    g.fillRect(14, 0, 6, h);
+    g.fillRect(l - 20, 0, 6, h);
+    g.fillStyle = '#2a0810';
+    g.fillRect(26, 0, 10, h);
+    g.fillRect(l - 36, 0, 10, h);
+    g.fillStyle = 'rgba(190,130,60,0.55)';
+    motif(g, l / 2, 128, 0.8);
+    motif(g, l / 2, 384, 0.8);
+    for (let i = 0; i < 9000; i++) {
+      g.fillStyle = `rgba(0,0,0,${r() * 0.28})`;
+      g.fillRect(r() * l, r() * h, 2, 2);
+    }
+  }, [1, 9]);
+}
