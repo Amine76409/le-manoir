@@ -33,6 +33,7 @@ export class EcranJeu {
     const finie = v.statut !== 'en cours';
     document.body.dataset.danger = v.bougies <= 2 && !finie ? 'oui' : 'non';
     this.dessinerMot(v);
+    document.title = finie ? 'Le Manoir' : `${pluriel(v.bougies, 'bougie')} | Le Manoir`;
 
     // les bougies
     $('#bougies').querySelectorAll('.bougie').forEach((b, i) => b.classList.toggle('eteinte', i >= v.bougies));

@@ -78,6 +78,7 @@ async function allerMenu() {
   }
   manoir.commencer(6);
   son.danger = 0;
+  document.title = 'Le Manoir';
   dessinerMenu();
   changerVue('menu');
 }
