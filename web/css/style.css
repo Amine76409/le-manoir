@@ -176,3 +176,41 @@ th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid #45
 .reponse strong { font-size: 27px; color: var(--cire); text-transform: uppercase; }
 .rappel { font-style: italic; }
 #alerte { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 5; background: #5c1720; border: 1px solid #ff8577; border-radius: 8px; padding: 11px 20px; }
+
+/* ----- Petits écrans ----- */
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  #menu { justify-content: flex-end; background: linear-gradient(transparent 5%, rgba(10, 6, 14, 0.9) 42%); }
+  #menu h1 { font-size: 66px; }
+  .accroche { font-size: 18px; margin-bottom: 14px; }
+  #choix button { padding: 5px 14px; }
+  #choix strong { font-size: 25px; }
+  #jeu header { grid-template-columns: 1fr auto; padding: 12px 14px 30px; gap: 6px 12px; }
+  #lieu { font-size: 26px; }
+  .centre { grid-column: 1 / -1; grid-row: 2; }
+  .droite { grid-column: 1 / -1; grid-row: 3; text-align: center; display: flex; gap: 12px; justify-content: center; align-items: baseline; }
+  .droite b { font-size: 24px; }
+  #pause { grid-column: 2; grid-row: 1; }
+  .bougie { width: 18px; height: 36px; }
+  .rang, #clavier { gap: 4px; }
+  .rang button { font-size: 21px; height: 44px; }
+  .offres { grid-template-columns: 1fr; }
+  .offres button { display: grid; grid-template-columns: 50px 1fr; text-align: left; padding: 12px; column-gap: 14px; row-gap: 0; }
+  .offres button > span { width: 50px; height: 50px; grid-row: 1 / 3; }
+  dialog { padding: 18px; }
+  dialog.fin { margin: auto auto 14px; }
+  dialog h2 { font-size: 34px; }
+  .trophees { grid-template-columns: 1fr; }
+}
+/* écrans larges mais pas hauts */
+@media (max-height: 700px) and (min-width: 761px) {
+  #mot { font-size: 46px; }
+  .rang button { height: 38px; }
+  #jeu header { padding-top: 10px; }
+  #choix strong { font-size: 25px; }
+  #choix button { padding-block: 5px; }
+  .accroche { margin-bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; transition-duration: 0.01s !important; }
+}
