@@ -6,7 +6,7 @@ import (
 )
 
 func TestListeDeMots(t *testing.T) {
-	if len(tousLesMots) < 100 || len(Categories()) != 6 {
+	if len(tousLesMots) < 100 || len(Categories()) < 6 {
 		t.Fatalf("il manque des mots : %d mots, %d catégories", len(tousLesMots), len(Categories()))
 	}
 	vus := map[string]bool{}

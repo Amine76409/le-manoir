@@ -149,3 +149,17 @@ gymnastique | Poutre, barres et tapis
 saxophone | Inventé par monsieur Sax
 percussions | Tout ce que l'on frappe en rythme
 contrebasse | Un violon plus grand que toi
+
+[Espace]
+mars | La planète rouge
+étoile | Elle brille, mais peut-être qu'elle n'existe plus
+comète | Elle a une queue mais pas de pattes
+orbite | On y tourne sans jamais arriver
+saturne | La planète aux anneaux
+galaxie | La nôtre s'appelle la Voie lactée
+jupiter | La plus grosse de la famille
+éclipse | La lune cache le soleil
+satellite | Il te donne ta position
+télescope | Il rapproche le ciel
+constellation | Un dessin à relier dans le ciel
+extraterrestre | On ne l'a toujours pas rencontré
