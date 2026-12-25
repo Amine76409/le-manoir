@@ -99,7 +99,7 @@ export class Manoir {
   // au menu, le couloir est à droite ; en jeu, il monte pour laisser la place au clavier
   cadrer(vue) {
     const debout = innerWidth < innerHeight;
-    this.butDecalage = vue === 'menu' ? { x: debout ? 0 : 0.17, y: debout ? 0.16 : 0 } : { x: 0, y: debout ? 0.2 : 0.17 };
+    this.butDecalage = vue === 'menu' ? { x: debout ? 0 : 0.17, y: debout ? 0.27 : 0 } : { x: 0, y: debout ? 0.2 : 0.17 };
   }
 
   // remet le décor pour une nouvelle partie
