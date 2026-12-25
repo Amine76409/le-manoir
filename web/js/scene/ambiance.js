@@ -1,0 +1,60 @@
+// Ce qui vit autour : la poussière, la pluie, les rayons de lune et les chauves-souris.
+import {
+  AdditiveBlending, BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial,
+  PlaneGeometry, Points, PointsMaterial, ShaderMaterial,
+} from '../../vendor/three.js';
+import { FOND, HAUTEUR, LARGEUR } from './couloir.js';
+import { hasardFixe, rondFlou } from './textures.js';
+
+export function creerPoussiere(scene) {
+  const r = hasardFixe(99);
+  const nombre = 420;
+  const places = new Float32Array(nombre * 3);
+  for (let i = 0; i < nombre; i++) {
+    places[i * 3] = (r() - 0.5) * LARGEUR;
+    places[i * 3 + 1] = r() * HAUTEUR;
+    places[i * 3 + 2] = -r() * 22 + 1;
+  }
+  const forme = new BufferGeometry();
+  forme.setAttribute('position', new BufferAttribute(places, 3));
+  const points = new Points(forme, new PointsMaterial({ map: rondFlou(), color: 0xffc58a, size: 0.035, transparent: true, opacity: 0.5, depthWrite: false, blending: AdditiveBlending }));
+  scene.add(points);
+  return {
+    matiere: points.material,
+    animer(temps, dt) {
+      for (let i = 0; i < nombre; i++) {
+        places[i * 3] += Math.sin(temps * 0.3 + i) * dt * 0.05;
+        places[i * 3 + 1] -= dt * (0.02 + (i % 7) * 0.006);
+        if (places[i * 3 + 1] < 0) places[i * 3 + 1] = HAUTEUR;
+      }
+      forme.attributes.position.needsUpdate = true;
+    },
+  };
+}
+
+// La pluie qui coule sur la vitre du fond
+export function creerPluie(scene) {
+  const matiere = new ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { temps: { value: 0 }, force: { value: 1 } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `varying vec2 vUv; uniform float temps; uniform float force;
+      float h(float n) { return fract(sin(n * 91.7) * 43758.5); }
+      void main() {
+        float a = 0.0;
+        for (int k = 0; k < 3; k++) {
+          float f = float(k);
+          float col = floor(vUv.x * (34.0 + f * 22.0));
+          float g = h(col + f * 50.0);
+          float y = fract(vUv.y * (1.4 + f) + temps * (0.5 + g * 0.9) + g * 9.0);
+          float x = abs(fract(vUv.x * (34.0 + f * 22.0)) - 0.5);
+          a += (1.0 - smoothstep(0.0, 0.22, y)) * (1.0 - smoothstep(0.02, 0.22, x)) * step(0.45, g) * (0.5 - f * 0.12);
+        }
+        gl_FragColor = vec4(0.8, 0.88, 1.0, a * force);
+      }`,
+  });
+  const m = new Mesh(new PlaneGeometry(2.6, 3.5), matiere);
+  m.position.set(0, 2.15, FOND + 0.06);
+  scene.add(m);
+  return matiere.uniforms;
+}
