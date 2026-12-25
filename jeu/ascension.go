@@ -95,6 +95,16 @@ func (p *Partie) UtiliserObjet(nom string) (Evenement, error) {
 		p.Lettres += c
 		e.Lettre = strings.ToUpper(c)
 		e.Nombre = strings.Count(Simplifier(p.Mot.Texte), c)
+	case Corbeau:
+		mauvaises := p.mauvaisesLettres()
+		if len(mauvaises) == 0 {
+			return Evenement{}, ErrInutile
+		}
+		for i := 0; i < 4 && len(mauvaises) > 0; i++ {
+			j := hasard(len(mauvaises))
+			p.Lettres += string(mauvaises[j])
+			mauvaises = slices.Delete(mauvaises, j, j+1)
+		}
 	}
 
 	p.Objets = slices.Delete(p.Objets, place, place+1)
@@ -108,6 +118,18 @@ func (p *Partie) lettresCachees() []rune {
 	var liste []rune
 	for _, c := range Simplifier(p.Mot.Texte) {
 		if !p.jouee(c) && !slices.Contains(liste, c) {
+			liste = append(liste, c)
+		}
+	}
+	return liste
+}
+
+// mauvaisesLettres : les lettres pas encore jouées qui ne sont pas dans le mot
+func (p *Partie) mauvaisesLettres() []rune {
+	var liste []rune
+	mot := Simplifier(p.Mot.Texte)
+	for c := 'a'; c <= 'z'; c++ {
+		if !p.jouee(c) && !strings.ContainsRune(mot, c) {
 			liste = append(liste, c)
 		}
 	}
