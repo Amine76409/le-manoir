@@ -103,3 +103,27 @@ bouillabaisse | La soupe de Marseille
 pamplemousse | Un gros agrume un peu amer
 pique-nique | Un repas par terre
 
+[Voyage]
+île | De l'eau tout autour
+vélo | Deux roues et des mollets
+train | Il entre en gare
+avion | Il laisse une ligne dans le ciel
+carte | X y marque le trésor
+valise | Toujours trop pleine
+bateau | Il a une coque
+hôtel | On y dort loin de chez soi
+désert | Des dunes et des mirages
+fusée | Trois, deux, un...
+voyage | Il forme la jeunesse
+boussole | Elle montre le nord
+aéroport | On y arrive deux heures avant
+passeport | Un livret plein de tampons
+aventure | Elle commence quand le plan échoue
+pyramide | Un tombeau très pointu
+capitaine | Le dernier à quitter le navire
+montgolfière | De l'air chaud et un panier
+sous-marin | Il avance sous les vagues
+parachute | À vérifier avant de sauter
+astronaute | Il flotte au travail
+explorateur | Il dessine les cartes des autres
+
