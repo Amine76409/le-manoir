@@ -21,9 +21,10 @@ const (
 	Sel        = "sel"        // la prochaine erreur est gratuite
 	Corbeau    = "corbeau"    // enlève 4 mauvaises lettres
 	Journal    = "journal"    // donne l'indice
+	Cloche     = "cloche"     // montre les voyelles
 )
 
-var tousLesObjets = []string{Allumettes, Miroir, Sel, Corbeau, Journal}
+var tousLesObjets = []string{Allumettes, Miroir, Sel, Corbeau, Journal, Cloche}
 
 // on ne peut pas porter plus de 4 objets
 const maxObjets = 4
@@ -100,6 +101,16 @@ func (p *Partie) UtiliserObjet(nom string) (Evenement, error) {
 			return Evenement{}, ErrInutile
 		}
 		p.IndiceLu = true
+	case Cloche:
+		avant := len(p.Lettres)
+		for _, c := range "aeiouy" {
+			if !p.jouee(c) {
+				p.Lettres += string(c)
+			}
+		}
+		if len(p.Lettres) == avant {
+			return Evenement{}, ErrInutile
+		}
 	case Miroir:
 		cachees := p.lettresCachees()
 		c := string(cachees[hasard(len(cachees))])

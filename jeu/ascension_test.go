@@ -118,3 +118,16 @@ func TestOffresNouvelles(t *testing.T) {
 		}
 	}
 }
+
+func TestCloche(t *testing.T) {
+	p := partieAvec("maison", Normal)
+	p.Objets = []string{Cloche, Cloche}
+	p.UtiliserObjet(Cloche)
+	v := p.VuePublique()
+	if len(v.Bonnes) != 3 || len(v.Mauvaises) != 3 || p.Bougies != 6 {
+		t.Errorf("la cloche doit montrer A, I et O sans éteindre de bougie : %v %v", v.Bonnes, v.Mauvaises)
+	}
+	if _, err := p.UtiliserObjet(Cloche); !errors.Is(err, ErrInutile) || len(p.Objets) != 1 {
+		t.Error("toutes les voyelles sont jouées : on garde la cloche")
+	}
+}
