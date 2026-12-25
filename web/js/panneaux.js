@@ -152,6 +152,22 @@ export function choisirObjet(v, choisir) {
   ], { fermable: false, classe: 'large' });
 }
 
+// Le résultat du mot du jour, sans donner la réponse
+function texteAPartager(v) {
+  const date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  const resultat = v.statut === 'victoire' ? `trouvé avec ${v.erreurs} erreur${v.erreurs > 1 ? 's' : ''}` : 'elle m\'a eu';
+  return `Le Manoir, mot du ${date} : ${resultat}\n${'🕯️'.repeat(v.bougies)}${'⬛'.repeat(v.max - v.bougies)} ${nombre(v.score)} points`;
+}
+
+async function partager(v, b) {
+  try {
+    await navigator.clipboard.writeText(texteAPartager(v));
+    b.textContent = 'Copié, colle-le où tu veux';
+  } catch {
+    b.textContent = 'La copie est bloquée';
+  }
+}
+
 export function montrerFin(etat, { rejouer, menu }) {
   const v = etat.partie, gagne = v.statut === 'victoire';
   const nouveaux = etat.trophees.filter((t) => etat.nouveaux.includes(t.code));
@@ -164,6 +180,7 @@ export function montrerFin(etat, { rejouer, menu }) {
       .map(([b, t]) => creer('div', {}, creer('b', { texte: b }), creer('span', { texte: t })))),
     nouveaux.length > 0 && creer('ul', { classe: 'trophees gagnes' }, ...nouveaux.map((t) => creer('li', { classe: 'obtenu' }, creer('span', { html: coupe }), creer('div', {}, creer('strong', { texte: `Trophée : ${t.nom}` }), creer('small', { texte: t.texte }))))),
     creer('div', { classe: 'boutons' }, v.mode !== 'jour' && bouton(v.mode === 'duel' ? 'Un autre duel' : 'Rejouer', 'button', rejouer),
+      v.mode === 'jour' && creer('button', { type: 'button', texte: 'Copier mon résultat', onclick: (e) => partager(v, e.currentTarget) }),
       creer('button', { type: 'button', classe: v.mode === 'jour' ? 'principal' : '', texte: 'Retour au menu', onclick: menu })),
   ], { fermable: false, classe: gagne ? 'fin gagne' : 'fin perdu' });
 }
