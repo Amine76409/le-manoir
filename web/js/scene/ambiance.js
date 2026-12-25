@@ -84,3 +84,38 @@ export function creerRayons(scene) {
   scene.add(g);
   return matiere.uniforms;
 }
+
+// Des chauves-souris passent de temps en temps
+export function creerChauvesSouris(scene) {
+  const matiere = new MeshBasicMaterial({ color: 0x050308, side: DoubleSide });
+  const aile = new BufferGeometry();
+  aile.setAttribute('position', new BufferAttribute(new Float32Array([
+    0, 0, -0.05, 0.16, 0.05, -0.06, 0.08, 0, 0.05,
+    0.16, 0.05, -0.06, 0.34, 0.01, 0.02, 0.08, 0, 0.05,
+    0.16, 0.05, -0.06, 0.2, 0, 0.08, 0.08, 0, 0.05,
+  ]), 3));
+  const vol = Array.from({ length: 6 }, (_, i) => {
+    const g = new Group();
+    const gauche = new Mesh(aile, matiere), droite = new Mesh(aile, matiere);
+    gauche.scale.x = -1;
+    g.add(gauche, droite);
+    g.visible = false;
+    scene.add(g);
+    return { g, gauche, droite, retard: i * 0.22, i };
+  });
+  let debut = -99;
+  return {
+    lancer(temps) { debut = temps; },
+    animer(temps) {
+      for (const c of vol) {
+        const t = (temps - debut - c.retard) / 2.6;
+        c.g.visible = t > 0 && t < 1;
+        if (!c.g.visible) continue;
+        c.g.position.set(Math.sin(t * 9 + c.i * 2) * 1.2, 2.9 + Math.sin(t * 14 + c.i) * 0.45, FOND + 3 + t * 29);
+        const a = Math.sin(temps * 32 + c.i) * 0.9;
+        c.gauche.rotation.z = -a;
+        c.droite.rotation.z = a;
+      }
+    },
+  };
+}
