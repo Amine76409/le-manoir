@@ -129,6 +129,7 @@ export class EcranJeu {
       allumettes: 'Une bougie se rallume. Elle recule.',
       miroir: `Le miroir montre un ${e.lettre}.`,
       sel: 'Le cercle est tracé. Ta prochaine erreur ne compte pas.',
+      cloche: 'La cloche sonne : les voyelles se montrent.',
       corbeau: 'Le corbeau emporte de mauvaises lettres.',
       journal: 'Une page du journal parle de ce mot.',
       entree: `Tu entres : ${v.nom_piece.toLowerCase()}. Une bougie se rallume.`,
