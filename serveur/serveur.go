@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"net"
 	"net/http"
+	"strings"
 	"time"
 
 	"manoir/stockage"
@@ -41,7 +42,43 @@ func (s *Serveur) routes(pages fs.FS) http.Handler {
 	mux.HandleFunc("POST /api/fermer", s.fermer)
 	mux.Handle("GET /", http.FileServerFS(pages))
 
-	return mux
+	return proteger(mux)
+}
+
+// proteger ajoute les règles de sécurité à toutes les réponses
+func proteger(suite http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		h := w.Header()
+		h.Set("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; base-uri 'none'")
+		h.Set("X-Content-Type-Options", "nosniff")
+		h.Set("Referrer-Policy", "no-referrer")
+		h.Set("Cache-Control", "no-cache")
+
+		// le jeu est seulement pour cet ordinateur
+		if !local(r.Host) {
+			http.Error(w, "Le manoir est seulement ouvert sur cet ordinateur.", http.StatusForbidden)
+			return
+		}
+		// un autre site ne doit pas pouvoir jouer à notre place
+		if r.Method == http.MethodPost && !memeSite(r) {
+			http.Error(w, "Demande refusée.", http.StatusForbidden)
+			return
+		}
+		suite.ServeHTTP(w, r)
+	})
+}
+
+func local(adresse string) bool {
+	nom, _, err := net.SplitHostPort(adresse)
+	if err != nil {
+		nom = adresse
+	}
+	return nom == "localhost" || nom == "127.0.0.1" || nom == "::1"
+}
+
+func memeSite(r *http.Request) bool {
+	origine := r.Header.Get("Origin")
+	return origine == "" || strings.TrimPrefix(origine, "http://") == r.Host
 }
 
 // Ecouter cherche un port libre à partir de celui demandé
