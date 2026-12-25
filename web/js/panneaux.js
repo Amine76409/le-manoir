@@ -119,7 +119,7 @@ export function montrerCarnet(etat, changerNom) {
   const chiffre = (valeur, texte) => creer('div', {}, creer('b', { texte: valeur }), creer('span', { texte }));
   const gagnes = etat.trophees.filter((t) => t.obtenu).length;
   ouvrir(`Le carnet ${/^[aeiouyhéèêàâîïôûœ]/i.test(etat.pseudo) ? "d'" : 'de '}${etat.pseudo}`, [
-    creer('div', { classe: 'chiffres' }, chiffre(nombre(s.parties), 'parties'), chiffre(taux + ' %', 'de victoires'), chiffre(s.meilleure_suite, 'victoires à la suite'), chiffre(nombre(s.meilleur_score), 'meilleur score')),
+    creer('div', { classe: 'chiffres' }, chiffre(nombre(s.parties), s.parties > 1 ? 'parties' : 'partie'), chiffre(taux + ' %', 'de victoires'), chiffre(s.meilleure_suite, s.meilleure_suite > 1 ? 'victoires à la suite' : 'victoire à la suite'), chiffre(nombre(s.meilleur_score), 'meilleur score')),
     creer('h3', { texte: `Trophées : ${gagnes} sur ${etat.trophees.length}` }),
     creer('ul', { classe: 'trophees' }, ...etat.trophees.map((t) => creer('li', { classe: t.obtenu ? 'obtenu' : '' }, creer('span', { html: coupe }), creer('div', {}, creer('strong', { texte: t.nom }), creer('small', { texte: t.texte }))))),
     creer('h3', { texte: 'Les dix meilleurs scores' }),
