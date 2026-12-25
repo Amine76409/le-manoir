@@ -332,3 +332,47 @@ export function masque() {
     }
   });
 }
+
+// La grande fenêtre du fond : une lune dans les nuages
+export function vitrail() {
+  const r = hasardFixe(5);
+  return toile(512, 768, (g, l, h) => {
+    const ciel = g.createLinearGradient(0, 0, 0, h);
+    ciel.addColorStop(0, '#131c3c');
+    ciel.addColorStop(0.6, '#3a5590');
+    ciel.addColorStop(1, '#7d9bc8');
+    g.fillStyle = ciel;
+    g.fillRect(0, 0, l, h);
+    const halo = g.createRadialGradient(330, 210, 40, 330, 210, 270);
+    halo.addColorStop(0, 'rgba(225,235,255,0.95)');
+    halo.addColorStop(0.25, 'rgba(170,195,245,0.5)');
+    halo.addColorStop(1, 'rgba(120,150,220,0)');
+    g.fillStyle = halo;
+    g.fillRect(0, 0, l, h);
+    g.fillStyle = '#f3f6ff';
+    g.beginPath();
+    g.arc(330, 210, 62, 0, 7);
+    g.fill();
+    for (let i = 0; i < 30; i++) {
+      g.fillStyle = `rgba(16,22,48,${0.1 + r() * 0.2})`;
+      g.beginPath();
+      g.ellipse(r() * l, 130 + r() * 380, 60 + r() * 130, 9 + r() * 20, 0, 0, 7);
+      g.fill();
+    }
+    // des arbres morts en bas
+    g.strokeStyle = '#070912';
+    const branche = (x, y, a, t, n) => {
+      if (!n) return;
+      const x2 = x + Math.cos(a) * t, y2 = y + Math.sin(a) * t;
+      g.lineWidth = n * 1.7;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x2, y2);
+      g.stroke();
+      branche(x2, y2, a - 0.25 - r() * 0.4, t * 0.76, n - 1);
+      branche(x2, y2, a + 0.25 + r() * 0.4, t * 0.76, n - 1);
+    };
+    branche(70, h, -1.5, 130, 7);
+    branche(450, h, -1.7, 105, 7);
+  });
+}
