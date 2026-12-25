@@ -258,3 +258,77 @@ export function portrait(graine, maudit) {
     }
   });
 }
+
+// Le masque de la créature : porcelaine fendue, orbites noires, dents trop nombreuses
+export function masque() {
+  const r = hasardFixe(66);
+  return toile(512, 640, (g, l, h) => {
+    const p = g.createRadialGradient(250, 240, 30, 256, 320, 360);
+    p.addColorStop(0, '#e9dfcb');
+    p.addColorStop(0.55, '#b7a890');
+    p.addColorStop(1, '#4b4038');
+    g.fillStyle = p;
+    g.beginPath();
+    g.moveTo(256, 14);
+    g.bezierCurveTo(430, 14, 492, 170, 462, 330);
+    g.bezierCurveTo(440, 470, 350, 610, 256, 630);
+    g.bezierCurveTo(162, 610, 72, 470, 50, 330);
+    g.bezierCurveTo(20, 170, 82, 14, 256, 14);
+    g.fill();
+    g.globalCompositeOperation = 'source-atop';
+    salir(g, l, h, r, 24, 0.55);
+
+    g.fillStyle = '#030204';
+    for (const c of [-1, 1]) {
+      g.save();
+      g.translate(256 + c * 96, 252);
+      g.scale(c, 1);
+      g.beginPath();
+      g.moveTo(-62, 22);
+      g.bezierCurveTo(-50, -62, 50, -84, 78, -34);
+      g.bezierCurveTo(84, 30, 20, 72, -30, 58);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+    g.beginPath();
+    g.moveTo(256, 318);
+    g.lineTo(230, 378);
+    g.lineTo(248, 372);
+    g.lineTo(264, 372);
+    g.lineTo(282, 378);
+    g.fill();
+
+    // le sourire
+    g.beginPath();
+    g.moveTo(98, 398);
+    g.quadraticCurveTo(256, 508, 414, 398);
+    g.quadraticCurveTo(372, 566, 256, 574);
+    g.quadraticCurveTo(140, 566, 98, 398);
+    g.fill();
+    g.fillStyle = '#d8c9a4';
+    for (let i = 0; i < 15; i++) {
+      const u = i / 14, x = 116 + u * 280, creux = Math.sin(u * Math.PI);
+      const haut = 404 + creux * 50, bas = 412 + creux * 150, long = 14 + creux * 38 * (0.7 + r() * 0.5);
+      g.beginPath();
+      g.moveTo(x - 9, haut);
+      g.lineTo(x + 9, haut);
+      g.lineTo(x + r() * 6 - 3, haut + long);
+      g.fill();
+      g.beginPath();
+      g.moveTo(x - 7, bas);
+      g.lineTo(x + 11, bas);
+      g.lineTo(x + 2 + r() * 6 - 3, bas - long * 0.8);
+      g.fill();
+    }
+    g.strokeStyle = 'rgba(20,10,8,0.85)';
+    for (const [x0, y0] of [[300, 20], [120, 330], [400, 330], [250, 600]]) {
+      let x = x0, y = y0;
+      g.lineWidth = 4;
+      g.beginPath();
+      g.moveTo(x, y);
+      for (let k = 0; k < 9; k++) g.lineTo((x += r() * 40 - 20), (y += (y0 < 300 ? 1 : -1) * r() * 26));
+      g.stroke();
+    }
+  });
+}
