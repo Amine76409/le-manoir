@@ -89,6 +89,11 @@ func (p *Partie) UtiliserObjet(nom string) (Evenement, error) {
 			return Evenement{}, ErrInutile
 		}
 		p.Protege = true
+	case Journal:
+		if p.IndiceLu || p.Mot.Indice == "" {
+			return Evenement{}, ErrInutile
+		}
+		p.IndiceLu = true
 	case Miroir:
 		cachees := p.lettresCachees()
 		c := string(cachees[hasard(len(cachees))])
