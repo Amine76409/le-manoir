@@ -28,3 +28,28 @@ apparition | Elle surgit et disparaît
 somnambule | Il marche les yeux fermés
 chauve-souris | Elle dort la tête en bas
 
+[Informatique]
+bug | Le premier était un papillon, dit-on
+code | Il est écrit par toi et lu par la machine
+octet | Huit bits, pas un de plus
+souris | Elle clique mais ne couine pas
+écran | Tu le regardes en ce moment
+virus | Il se copie tout seul
+clavier | AZERTY en France
+boucle | Elle recommence tant que c'est vrai
+fichier | Il a un nom et une extension
+serveur | Il répond quand on lui demande
+réseau | Il relie les machines entre elles
+pare-feu | Il filtre ce qui entre et ce qui sort
+fonction | On l'appelle par son nom
+variable | Une boîte avec une étiquette
+terminal | Une fenêtre sans bouton
+processeur | Le cerveau de la machine
+algorithme | Une recette pour ordinateur
+navigateur | Il t'emmène sur le web
+chiffrement | Sans la clé, c'est illisible
+compilateur | Il traduit ton code pour la machine
+programmation | Ce que tu apprends avec Go
+bibliothèque | Du code déjà écrit par d'autres
+mot de passe | Azerty123 en est un très mauvais
+
