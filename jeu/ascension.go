@@ -1,0 +1,65 @@
+package jeu
+
+import "slices"
+
+// L'ascension : 7 pièces, de la cave au toit. Les mots sont de plus en plus longs
+// et les bougies éteintes restent éteintes.
+const Pieces = 7
+
+var nomsPieces = []string{"La cave", "La cuisine", "Le salon", "La bibliothèque", "La chambre rouge", "Le grenier", "Le toit"}
+
+// La taille des mots de chaque pièce
+var tailles = [][2]int{{3, 5}, {5, 6}, {6, 7}, {7, 8}, {8, 9}, {9, 10}, {10, 14}}
+
+// Les objets magiques
+const (
+	Allumettes = "allumettes" // rallume une bougie
+	Miroir     = "miroir"     // montre une lettre
+	Sel        = "sel"        // la prochaine erreur est gratuite
+	Corbeau    = "corbeau"    // enlève 4 mauvaises lettres
+	Journal    = "journal"    // donne l'indice
+)
+
+var tousLesObjets = []string{Allumettes, Miroir, Sel, Corbeau, Journal}
+
+// on ne peut pas porter plus de 4 objets
+const maxObjets = 4
+
+func motDeLaPiece(p *Partie) Mot {
+	t := tailles[p.Piece-1]
+	return choisirMot(p.Categorie, t[0], t[1], p.Vus)
+}
+
+// tirerObjets propose 3 objets différents au hasard
+func tirerObjets() []string {
+	reste := slices.Clone(tousLesObjets)
+	var offres []string
+	for len(offres) < 3 {
+		i := hasard(len(reste))
+		offres = append(offres, reste[i])
+		reste = slices.Delete(reste, i, i+1)
+	}
+	return offres
+}
+
+// ChoisirObjet prend un objet et ouvre la porte de la pièce suivante
+func (p *Partie) ChoisirObjet(nom string) (Evenement, error) {
+	if p.Statut != Choix {
+		return Evenement{}, ErrPasDeChoix
+	}
+	if !slices.Contains(p.Offres, nom) {
+		return Evenement{}, ErrPasObjet
+	}
+	p.Objets = append(p.Objets, nom)
+	if len(p.Objets) > maxObjets {
+		p.Objets = p.Objets[1:] // le plus ancien tombe
+	}
+
+	p.Piece++
+	p.Offres = []string{}
+	p.Statut = EnCours
+	p.Bougies = min(p.Bougies+1, MaxBougies)
+	p.Mot = motDeLaPiece(p)
+	p.commencerMot()
+	return Evenement{Type: "entree"}, nil
+}
