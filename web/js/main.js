@@ -267,6 +267,13 @@ addEventListener('keydown', (e) => {
     return pause();
   }
   if (e.target.matches('input')) return;
+  // Entrée pour écrire le mot, 1 à 4 pour les objets
+  if (e.key === 'Enter' && document.activeElement === document.body) {
+    e.preventDefault();
+    return $('#mot-entier').focus();
+  }
+  const objet = etat.partie.objets[Number(/^Digit([1-4])$/.exec(e.code)?.[1]) - 1];
+  if (objet && !e.repeat) return void jouer('objet', { nom: objet });
   const lettre = e.key.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   if (/^[a-z]$/i.test(lettre) && !e.repeat) jouer('lettre', { lettre });
 });

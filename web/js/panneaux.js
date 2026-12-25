@@ -103,7 +103,8 @@ export function montrerAide(retour) {
       regle('Chaque erreur éteint une bougie', 'Le noir avance, et elle aussi. Sans bougie, c\'est fini.'),
       regle('Tu connais le mot ? Écris-le', 'C\'est plus de points, mais une erreur éteint deux bougies.'),
       regle('L\'indice coûte une bougie', 'Sauf en facile, où il est offert.'),
-      regle('Les objets', 'Tu les trouves dans l\'ascension. Chacun sert une seule fois.')),
+      regle('Les objets', 'Tu les trouves dans l\'ascension. Chacun sert une seule fois.'),
+      regle('Les raccourcis', 'Entrée pour écrire le mot, 1 à 4 pour les objets, Échap pour la pause.')),
   ], { fermer: retour });
 }
 
