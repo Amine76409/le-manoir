@@ -49,6 +49,7 @@ func (s *Serveur) routes(pages fs.FS) http.Handler {
 	mux.HandleFunc("POST /api/souffle", s.souffle)
 	mux.HandleFunc("POST /api/abandon", s.abandon)
 	mux.HandleFunc("POST /api/fermer", s.fermer)
+	mux.HandleFunc("GET /scores.csv", s.scoresCSV)
 	mux.Handle("GET /", http.FileServerFS(pages))
 
 	return proteger(mux)

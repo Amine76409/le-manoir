@@ -1,8 +1,10 @@
 package serveur
 
 import (
+	"encoding/csv"
 	"errors"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -195,4 +197,31 @@ func (s *Serveur) fermer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	envoyer(w, http.StatusOK, rep)
+}
+
+// scoresCSV donne les scores dans un fichier, comme le scores.csv du TP
+func (s *Serveur) scoresCSV(w http.ResponseWriter, r *http.Request) {
+	var scores []stockage.Score
+	err := s.coffre.Avec(identifiant(w, r), func(j *stockage.Joueur) error {
+		scores = s.coffre.Scores(200)
+		return nil
+	})
+	if err != nil {
+		envoyerErreur(w, http.StatusInternalServerError, "la sauvegarde ne marche pas")
+		return
+	}
+	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
+	w.Header().Set("Content-Disposition", `attachment; filename="scores.csv"`)
+	w.Write([]byte("\ufeff")) // pour que Excel lise bien les accents
+	c := csv.NewWriter(w)
+	c.Comma = ';'
+	c.Write([]string{"pseudo", "points", "mode", "difficulte", "mot", "statut", "bougies", "date"})
+	for _, l := range scores {
+		pseudo := l.Pseudo
+		if strings.ContainsAny(pseudo[:1], "=+-@") {
+			pseudo = "'" + pseudo // Excel ne doit pas croire que c'est une formule
+		}
+		c.Write([]string{pseudo, strconv.Itoa(l.Points), l.Mode, l.Difficulte, l.Mot, l.Statut, strconv.Itoa(l.Bougies), l.Date.Format("02/01/2006 15:04")})
+	}
+	c.Flush()
 }
