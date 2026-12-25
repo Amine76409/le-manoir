@@ -221,6 +221,7 @@ export class Manoir {
       const l = b.groupe.children.find((o) => o.isPointLight);
       l.intensity *= (this.panne > 0.15 ? baisse : 1) * (1 + this.joie * 0.9);
     }
+    this.creature.eclair = this.eclair;
     this.creature.animer(t, dt, this.camera);
     this.poussiere.animer(t, dt);
     this.poussiere.matiere.opacity = 0.42 + this.aube * 0.5;

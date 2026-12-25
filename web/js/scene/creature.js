@@ -49,6 +49,7 @@ export function creerCreature(scene) {
   });
 
   // une lueur devant le masque, sinon on ne voit que du noir
+  // l'éclair montre son visage un court instant
   const lueurMasque = new PointLight(0xffb98a, 0.5, 2.2, 1.6);
   lueurMasque.position.set(0.18, -0.28, 0.72);
   tete.add(lueurMasque);
@@ -103,7 +104,7 @@ export function creerCreature(scene) {
 
   const matieres = [tissu, os, chair, visage.material, ...yeux.map((y) => y.oeil.material)];
   return {
-    corps, tete, presence: 1, colere: 0, butPresence: 1, descente: 0,
+    corps, tete, presence: 1, colere: 0, butPresence: 1, descente: 0, eclair: 0,
 
     placer(z) { corps.position.set(Math.sin(z * 1.7) * 0.32, 0, z); },
 
@@ -127,13 +128,13 @@ export function creerCreature(scene) {
       tete.rotation.x = 0.06 + Math.sin(temps * 0.6) * 0.05 - this.colere * 0.12;
       bras.forEach((b, i) => {
         const c = i ? 1 : -1;
-        b.rotation.x = -0.08 + Math.sin(temps * 0.8 + i) * 0.05 - this.colere * 1.5;
+        b.rotation.x = -0.08 + Math.sin(temps * 0.8 + i) * 0.05 - this.colere * 1.5 - this.eclair * 0.8;
         b.rotation.z = c * (0.05 + Math.sin(temps * 0.7 + i * 2) * 0.04 + this.colere * 0.35);
       });
 
       this.presence += (this.butPresence - this.presence) * Math.min(1, dt * 1.6);
       for (const m of matieres) m.opacity = this.presence;
-      lueurMasque.intensity = (0.5 + this.colere * 1.5) * this.presence;
+      lueurMasque.intensity = (0.5 + this.colere * 1.5 + this.eclair * 4) * this.presence;
       const clignote = Math.sin(temps * 0.71) > 0.985 ? 0 : 1;
       for (const y of yeux) {
         y.oeil.visible = clignote === 1;
