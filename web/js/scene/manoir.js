@@ -223,7 +223,7 @@ export class Manoir {
     }
     this.creature.eclair = this.eclair;
     this.creature.animer(t, dt, this.camera);
-    this.poussiere.animer(t, dt);
+    this.poussiere.animer(t, dt, this.aube);
     this.poussiere.matiere.opacity = 0.42 + this.aube * 0.5;
     this.couloir.portes.forEach((p) => {
       p.ouverture = vers(p.ouverture, p.but, 1.1);

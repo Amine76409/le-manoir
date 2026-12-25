@@ -21,11 +21,14 @@ export function creerPoussiere(scene) {
   scene.add(points);
   return {
     matiere: points.material,
-    animer(temps, dt) {
+    // "aube" va de 0 à 1 : au lever du jour, la poussière devient dorée et remonte
+    animer(temps, dt, aube) {
+      points.material.size = 0.035 + aube * 0.03;
       for (let i = 0; i < nombre; i++) {
         places[i * 3] += Math.sin(temps * 0.3 + i) * dt * 0.05;
-        places[i * 3 + 1] -= dt * (0.02 + (i % 7) * 0.006);
+        places[i * 3 + 1] -= dt * (0.02 + (i % 7) * 0.006) * (1 - aube * 9);
         if (places[i * 3 + 1] < 0) places[i * 3 + 1] = HAUTEUR;
+        if (places[i * 3 + 1] > HAUTEUR) places[i * 3 + 1] = 0;
       }
       forme.attributes.position.needsUpdate = true;
     },
