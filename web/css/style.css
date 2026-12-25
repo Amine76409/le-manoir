@@ -1,0 +1,54 @@
+@font-face { font-family: Grenze; src: url(/polices/grenze-gotisch-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Grenze; src: url(/polices/grenze-gotisch-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(/polices/alegreya-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(/polices/alegreya-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(/polices/alegreya-latin-400-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --nuit: #0d0812;
+  --bois: #21131a;
+  --bois-clair: #3a222b;
+  --cire: #f4e7cd;
+  --cendre: #c3b3a6;
+  --feu: #ffab4a;
+  --sang: #c4303c;
+  --titre: Grenze, "Palatino Linotype", serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { overflow: hidden; background: var(--nuit); color: var(--cire); font: 400 18px/1.4 Alegreya, Georgia, serif; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; }
+.pret #scene { opacity: 1; }
+.sans-3d { background: radial-gradient(circle at 65% 30%, #57301f, #1a0f1c 55%, #0a060e); }
+h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1; }
+
+button, input, select { font: inherit; color: inherit; }
+button, .bouton { cursor: pointer; border: 1px solid #6d4b4b; border-radius: 6px; background: var(--bois); padding: 9px 16px; color: var(--cire); text-decoration: none; }
+button:hover:not(:disabled), .bouton:hover { background: var(--bois-clair); border-color: #a97a55; }
+button:disabled { cursor: default; opacity: 0.5; }
+:focus-visible { outline: 3px solid var(--feu); outline-offset: 2px; }
+.principal { background: #a3521b; border-color: #e39a4e; color: #fff6e4; font-weight: 700; }
+.principal:hover:not(:disabled) { background: #bb6322; }
+.rond { width: 46px; height: 46px; padding: 9px; border-radius: 50%; }
+svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+svg .plein { fill: currentColor; }
+
+/* ----- Le menu ----- */
+main { position: relative; height: 100%; }
+#menu, #jeu { position: absolute; inset: 0; transition: opacity 0.5s, visibility 0.5s; }
+body:not([data-vue="menu"]) #menu, body:not([data-vue="jeu"]) #jeu { opacity: 0; visibility: hidden; }
+#menu { display: flex; flex-direction: column; justify-content: center; padding: 24px clamp(20px, 6vw, 96px); overflow-y: auto; background: linear-gradient(90deg, rgba(10, 6, 14, 0.88) 0, rgba(10, 6, 14, 0.6) 34%, transparent 62%); }
+#menu h1 { font-size: clamp(64px, 11vh, 124px); letter-spacing: -0.01em; text-shadow: 0 0 44px rgba(255, 150, 60, 0.45); }
+.accroche { max-width: 24em; margin: 10px 0 26px; font-size: 21px; color: #e6d5bd; }
+#choix { list-style: none; padding: 0; width: min(420px, 100%); }
+#choix button { width: 100%; text-align: left; background: none; border: 0; border-left: 3px solid #6d4b4b; border-radius: 0; padding: 8px 18px; transition: padding 0.18s, border-color 0.18s; }
+#choix button:hover:not(:disabled), #choix button:focus-visible { padding-left: 28px; border-color: var(--feu); background: linear-gradient(90deg, rgba(255, 171, 74, 0.2), transparent); }
+#choix strong { display: block; font: 600 30px/1.1 var(--titre); }
+#choix small { font-size: 16.5px; color: var(--cendre); }
+#choix .reprendre { border-color: var(--feu); margin-bottom: 10px; }
+#choix .reprendre strong { color: var(--feu); }
+#ouvrir-reglages { position: fixed; right: 20px; top: 18px; background: rgba(33, 19, 26, 0.8); }
+body:not([data-vue="menu"]) #ouvrir-reglages { display: none; }
