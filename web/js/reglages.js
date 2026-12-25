@@ -1,6 +1,6 @@
 // Les réglages restent dans le navigateur.
 const calmeParDefaut = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const defaut = { volume: 0.7, calme: calmeParDefaut, qualite: 'auto' };
+const defaut = { volume: 0.7, ambiance: 1, calme: calmeParDefaut, qualite: 'auto' };
 
 export function lireReglages() {
   try {

@@ -121,6 +121,7 @@ export function montrerReglages(r, changer, retour) {
   const ligne = (texte, aide, champ) => creer('label', { classe: 'reglage' }, creer('span', {}, creer('strong', { texte }), aide && creer('small', { texte: aide })), champ);
   ouvrir('Réglages', [
     ligne('Volume', '', creer('input', { type: 'range', min: 0, max: 1, step: 0.05, value: r.volume, oninput: (e) => changer({ volume: +e.target.value }) })),
+    ligne('Ambiance', 'Le vent et les battements de cœur.', creer('input', { type: 'range', min: 0, max: 1, step: 0.05, value: r.ambiance, oninput: (e) => changer({ ambiance: +e.target.value }) })),
     ligne('Mode calme', 'Pas de sursaut, pas d\'éclairs, et la caméra bouge moins.', creer('input', { type: 'checkbox', checked: r.calme, onchange: (e) => changer({ calme: e.target.checked }) })),
     document.fullscreenEnabled && ligne('Plein écran', '', creer('input', { type: 'checkbox', checked: !!document.fullscreenElement, onchange: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}) })),
     ligne('Image', 'Choisis « Rapide » si le jeu rame.', creer('select', { onchange: (e) => changer({ qualite: e.target.value }) },

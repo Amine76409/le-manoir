@@ -5,8 +5,9 @@ const AIR = [76, 72, 69, 72, 76, 77, 76, 71, 74, 71, 68, 71, 74, 76, 74, 72];
 const frequence = (note) => 440 * 2 ** ((note - 69) / 12);
 
 export class Son {
-  constructor(volume) {
+  constructor(volume, ambiance = 1) {
     this.volume = volume;
+    this.ambiance = ambiance;
     this.note = 0;
     this.danger = 0;
   }
@@ -24,6 +25,10 @@ export class Son {
     this.sortie.gain.value = this.volume;
     const limite = this.ctx.createDynamicsCompressor();
     this.sortie.connect(limite).connect(this.ctx.destination);
+    // le vent et le cœur ont leur propre bouton
+    this.fond = this.ctx.createGain();
+    this.fond.gain.value = this.ambiance;
+    this.fond.connect(this.sortie);
 
     // un écho de grande maison vide
     const duree = 2.6, taux = this.ctx.sampleRate;
@@ -46,9 +51,12 @@ export class Son {
     this.battre();
   }
 
-  regler(volume) {
+  regler(volume, ambiance) {
     this.volume = volume;
-    if (this.ctx) this.sortie.gain.setTargetAtTime(volume, this.ctx.currentTime, 0.05);
+    this.ambiance = ambiance;
+    if (!this.ctx) return;
+    this.sortie.gain.setTargetAtTime(volume, this.ctx.currentTime, 0.05);
+    this.fond.gain.setTargetAtTime(ambiance, this.ctx.currentTime, 0.05);
   }
 
   // une note simple qui monte vite et descend doucement
@@ -104,7 +112,7 @@ export class Son {
       lent.connect(force).connect(cible);
       lent.start();
     }
-    s.connect(filtre).connect(g).connect(this.sortie);
+    s.connect(filtre).connect(g).connect(this.fond);
     s.start();
   }
 
@@ -112,7 +120,7 @@ export class Son {
   battre() {
     clearTimeout(this.coeur);
     if (this.danger > 0.3 && !document.hidden) {
-      const force = 0.15 + this.danger * 0.4;
+      const force = (0.15 + this.danger * 0.4) * Math.max(0.001, this.ambiance);
       this.ton({ f: 62, f2: 38, force, duree: 0.16, echo: false });
       this.ton({ f: 52, f2: 34, force: force * 0.7, duree: 0.18, quand: 0.2, echo: false });
     }

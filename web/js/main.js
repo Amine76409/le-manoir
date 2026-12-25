@@ -14,7 +14,7 @@ let vue = 'menu';
 let occupe = false; // une réponse ou une animation est en cours
 let dernierChoix = null;
 
-const son = new Son(reglages.volume);
+const son = new Son(reglages.volume, reglages.ambiance);
 const manoir = creerManoir();
 const ecran = new EcranJeu({
   lettre: (l) => jouer('lettre', { lettre: l }),
@@ -227,7 +227,7 @@ function montrerFin() {
 function changerReglages(nouveaux) {
   reglages = { ...reglages, ...nouveaux };
   garderReglages(reglages);
-  son.regler(reglages.volume);
+  son.regler(reglages.volume, reglages.ambiance);
   if ('calme' in nouveaux || 'qualite' in nouveaux) manoir.regler(reglages);
 }
 
