@@ -165,3 +165,96 @@ export function tapis() {
     }
   }, [1, 9]);
 }
+
+// Un portrait. "maudit" : les yeux sont vides et le visage coule.
+export function portrait(graine, maudit) {
+  const r = hasardFixe(graine);
+  return toile(256, 340, (g, l, h) => {
+    const fond = g.createRadialGradient(128, 140, 20, 128, 170, 230);
+    fond.addColorStop(0, ['#5a4a35', '#3c4a44', '#54392f', '#40405a'][graine % 4]);
+    fond.addColorStop(1, '#0d0a0a');
+    g.fillStyle = fond;
+    g.fillRect(0, 0, l, h);
+
+    const peau = ['#c9a582', '#b8926f', '#d3b394'][graine % 3];
+    const dame = graine % 2 === 0;
+    g.fillStyle = ['#1c1416', '#221c2c', '#2c1512'][graine % 3];
+    g.beginPath();
+    g.moveTo(10, 340);
+    g.quadraticCurveTo(28, 230, 104, 218);
+    g.lineTo(152, 218);
+    g.quadraticCurveTo(228, 230, 246, 340);
+    g.fill();
+    g.fillStyle = peau;
+    g.fillRect(108, 185, 40, 42);
+    g.fillStyle = dame ? '#2b1a14' : '#3a3230';
+    g.beginPath();
+    g.ellipse(128, dame ? 128 : 112, dame ? 66 : 53, dame ? 78 : 58, 0, 0, 7);
+    g.fill();
+    g.fillStyle = peau;
+    g.beginPath();
+    g.ellipse(128, 138, 43, 60, 0, 0, 7);
+    g.fill();
+    g.fillStyle = '#e8dcc4';
+    g.beginPath();
+    g.moveTo(102, 222);
+    g.lineTo(128, 262);
+    g.lineTo(154, 222);
+    g.fill();
+
+    const ombre = g.createLinearGradient(80, 0, 180, 0);
+    ombre.addColorStop(0, 'rgba(0,0,0,0)');
+    ombre.addColorStop(1, 'rgba(0,0,0,0.6)');
+    g.fillStyle = ombre;
+    g.fillRect(84, 70, 90, 150);
+
+    for (const x of [110, 146]) {
+      if (maudit) {
+        g.fillStyle = '#050303';
+        g.beginPath();
+        g.ellipse(x, 132, 12, 15, 0, 0, 7);
+        g.fill();
+        for (let i = 0; i < 4; i++) g.fillRect(x - 8 + i * 5, 138, 2.5, 30 + r() * 80);
+        g.fillStyle = '#ff5a3c';
+        g.fillRect(x - 1.5, 131, 3, 3);
+      } else {
+        g.fillStyle = '#efe6d6';
+        g.beginPath();
+        g.ellipse(x, 132, 9, 5, 0, 0, 7);
+        g.fill();
+        g.fillStyle = '#1b1210';
+        g.beginPath();
+        g.arc(x, 132, 4, 0, 7);
+        g.fill();
+        g.fillRect(x - 11, 119, 22, 3);
+      }
+    }
+    g.fillStyle = 'rgba(90,40,30,0.7)';
+    g.fillRect(126, 138, 4, 22);
+    if (maudit) {
+      g.fillStyle = '#080404';
+      g.beginPath();
+      g.ellipse(128, 178, 15, 24, 0, 0, 7);
+      g.fill();
+    } else {
+      g.fillStyle = '#7c3f38';
+      g.fillRect(114, 174, 28, 5);
+      if (!dame) {
+        g.fillStyle = '#3a3230';
+        g.beginPath();
+        g.ellipse(128, 168, 22, 6, 0, 0, 7);
+        g.fill();
+      }
+    }
+    // les craquelures du vernis
+    g.lineWidth = 0.7;
+    for (let i = 0; i < 70; i++) {
+      g.strokeStyle = `rgba(0,0,0,${r() * 0.45})`;
+      let x = r() * l, y = r() * h;
+      g.beginPath();
+      g.moveTo(x, y);
+      for (let k = 0; k < 4; k++) g.lineTo((x += r() * 26 - 13), (y += r() * 26 - 13));
+      g.stroke();
+    }
+  });
+}
