@@ -119,6 +119,40 @@ func (p *Partie) JouerLettre(texte string) (Evenement, error) {
 	return e, nil
 }
 
+// ProposerMot propose le mot entier. Une erreur coûte 2 bougies, comme dans le TP.
+func (p *Partie) ProposerMot(texte string) (Evenement, error) {
+	if p.Statut != EnCours {
+		return Evenement{}, ErrFinie
+	}
+	if p.Bougies < 2 {
+		return Evenement{}, ErrTropPeu
+	}
+	proposition, bon := Simplifier(texte), Simplifier(p.Mot.Texte)
+	if len(proposition) != len(bon) {
+		return Evenement{}, ErrTaille
+	}
+
+	p.relancerSouffle()
+	e := Evenement{Type: "juste"}
+	if proposition != bon {
+		p.rater(&e, 2)
+		return e, nil
+	}
+
+	// chaque lettre devinée d'un coup rapporte plus
+	manquantes := 0
+	for _, c := range bon {
+		if !p.jouee(c) {
+			manquantes++
+			p.Lettres += string(c)
+		}
+	}
+	e.Nombre = manquantes
+	e.Points = p.gagner(25 * manquantes)
+	p.verifierVictoire(&e)
+	return e, nil
+}
+
 // rater éteint des bougies, sauf si le sel protège le joueur
 func (p *Partie) rater(e *Evenement, nombre int) {
 	p.Serie = 0

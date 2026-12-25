@@ -59,3 +59,22 @@ func TestLettresRefusees(t *testing.T) {
 		t.Error("une lettre refusée ne coûte rien")
 	}
 }
+
+func TestMotEntier(t *testing.T) {
+	p := partieAvec("Pare-feu", Normal)
+	if _, err := p.ProposerMot("chat"); !errors.Is(err, ErrTaille) || p.Bougies != 6 {
+		t.Error("mauvaise taille : refusé sans perdre de bougie")
+	}
+	if e, _ := p.ProposerMot("bonjour"); e.Eteintes != 2 || p.Bougies != 4 {
+		t.Error("un mauvais mot coûte 2 bougies")
+	}
+	if e, _ := p.ProposerMot("PAREFEU"); e.Fin != Victoire {
+		t.Error("le bon mot doit gagner, même sans le tiret")
+	}
+
+	p = partieAvec("chat", Normal)
+	p.Bougies = 1
+	if _, err := p.ProposerMot("chat"); !errors.Is(err, ErrTropPeu) {
+		t.Error("il faut 2 bougies pour proposer un mot")
+	}
+}
