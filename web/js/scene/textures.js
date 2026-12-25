@@ -81,3 +81,66 @@ export function papierPeint() {
     salir(g, l, h, r, 26, 0.5);
   }, [15, 2]);
 }
+
+export function boiserie() {
+  const r = hasardFixe(21);
+  return toile(512, 256, (g, l, h) => {
+    g.fillStyle = '#2f1a12';
+    g.fillRect(0, 0, l, h);
+    veines(g, 0, 0, l, h, r, 60);
+    for (const x of [22, 278]) {
+      g.strokeStyle = 'rgba(0,0,0,0.75)';
+      g.lineWidth = 7;
+      g.strokeRect(x, 36, 212, 176);
+      g.strokeStyle = 'rgba(196,130,80,0.35)';
+      g.lineWidth = 3;
+      g.strokeRect(x + 6, 42, 200, 164);
+    }
+    g.fillStyle = 'rgba(210,150,90,0.35)';
+    g.fillRect(0, 0, l, 7);
+    g.fillStyle = 'rgba(0,0,0,0.6)';
+    g.fillRect(0, 9, l, 8);
+    g.fillRect(0, h - 24, l, 24);
+  }, [11, 1]);
+}
+
+function veines(g, x, y, l, h, r, nombre) {
+  for (let i = 0; i < nombre; i++) {
+    g.strokeStyle = r() > 0.5 ? `rgba(0,0,0,${r() * 0.3})` : `rgba(180,110,70,${r() * 0.16})`;
+    g.lineWidth = 1 + r() * 2;
+    const a = y + r() * h;
+    g.beginPath();
+    g.moveTo(x, a);
+    g.bezierCurveTo(x + l * 0.3, a + r() * 14 - 7, x + l * 0.6, a + r() * 14 - 7, x + l, a + r() * 6 - 3);
+    g.stroke();
+  }
+}
+
+export function parquet() {
+  const r = hasardFixe(3);
+  return toile(1024, 1024, (g, l, h) => {
+    const large = 128;
+    for (let x = 0; x < l; x += large) {
+      let y = -r() * 400;
+      while (y < h) {
+        const long = 300 + r() * 380;
+        const c = 30 + r() * 20;
+        g.fillStyle = `rgb(${c + 24},${c + 2},${c - 10})`;
+        g.fillRect(x, y, large, long);
+        g.save();
+        g.beginPath();
+        g.rect(x, y, large, long);
+        g.clip();
+        g.translate(x, y);
+        g.rotate(Math.PI / 2);
+        veines(g, 0, -large, long, large, r, 16);
+        g.restore();
+        g.fillStyle = 'rgba(0,0,0,0.85)';
+        g.fillRect(x, y, large, 4);
+        g.fillRect(x, y, 4, long);
+        y += long;
+      }
+    }
+    salir(g, l, h, r, 20, 0.45);
+  }, [1.2, 7]);
+}
