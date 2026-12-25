@@ -163,3 +163,17 @@ satellite | Il te donne ta position
 télescope | Il rapproche le ciel
 constellation | Un dessin à relier dans le ciel
 extraterrestre | On ne l'a toujours pas rencontré
+
+[Histoire]
+roi | Il porte une couronne
+épée | Arthur l'a sortie d'un rocher
+momie | Elle dort dans ses bandages
+pirate | Il cherche un coffre sur une île
+viking | Il voyageait en drakkar
+château | Il a des tours et un pont-levis
+pharaon | Le chef au pays du Nil
+gladiateur | Il se battait dans l'arène
+chevalier | Il porte une armure
+révolution | Celle de France commence en 1789
+préhistoire | Avant l'écriture
+mousquetaire | Ils étaient trois, ou plutôt quatre
