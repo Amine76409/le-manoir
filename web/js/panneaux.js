@@ -12,7 +12,7 @@ function ouvrir(titre, contenu, { fermable = true, classe = '', fermer } = {}) {
   boite.replaceChildren(
     creer('header', {}, creer('h2', { id: 'titre-panneau', texte: titre }),
       fermable && creer('button', { type: 'button', classe: 'rond', html: croix, 'aria-label': 'Fermer', onclick: () => boite.close() })),
-    ...contenu,
+    ...contenu.filter(Boolean),
   );
   if (!boite.open) boite.showModal();
 }
@@ -122,6 +122,7 @@ export function montrerReglages(r, changer, retour) {
   ouvrir('Réglages', [
     ligne('Volume', '', creer('input', { type: 'range', min: 0, max: 1, step: 0.05, value: r.volume, oninput: (e) => changer({ volume: +e.target.value }) })),
     ligne('Mode calme', 'Pas de sursaut, pas d\'éclairs, et la caméra bouge moins.', creer('input', { type: 'checkbox', checked: r.calme, onchange: (e) => changer({ calme: e.target.checked }) })),
+    document.fullscreenEnabled && ligne('Plein écran', '', creer('input', { type: 'checkbox', checked: !!document.fullscreenElement, onchange: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}) })),
     ligne('Image', 'Choisis « Rapide » si le jeu rame.', creer('select', { onchange: (e) => changer({ qualite: e.target.value }) },
       ...[['auto', 'Automatique'], ['haute', 'Belle'], ['basse', 'Rapide']].map(([v, t]) => creer('option', { value: v, texte: t, selected: r.qualite === v })))),
   ], { fermer: retour });
