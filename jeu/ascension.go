@@ -63,3 +63,28 @@ func (p *Partie) ChoisirObjet(nom string) (Evenement, error) {
 	p.commencerMot()
 	return Evenement{Type: "entree"}, nil
 }
+
+// UtiliserObjet se sert d'un objet, puis il disparaît
+func (p *Partie) UtiliserObjet(nom string) (Evenement, error) {
+	if p.Statut != EnCours {
+		return Evenement{}, ErrFinie
+	}
+	place := slices.Index(p.Objets, nom)
+	if place < 0 {
+		return Evenement{}, ErrPasObjet
+	}
+
+	e := Evenement{Type: nom}
+	switch nom {
+	case Allumettes:
+		if p.Bougies >= MaxBougies {
+			return Evenement{}, ErrInutile
+		}
+		p.Bougies++
+	}
+
+	p.Objets = slices.Delete(p.Objets, place, place+1)
+	p.relancerSouffle()
+	p.verifierVictoire(&e)
+	return e, nil
+}
