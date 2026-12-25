@@ -81,6 +81,11 @@ func (p *Partie) UtiliserObjet(nom string) (Evenement, error) {
 			return Evenement{}, ErrInutile
 		}
 		p.Bougies++
+	case Sel:
+		if p.Protege {
+			return Evenement{}, ErrInutile
+		}
+		p.Protege = true
 	}
 
 	p.Objets = slices.Delete(p.Objets, place, place+1)
