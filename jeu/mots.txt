@@ -79,3 +79,27 @@ arc-en-ciel | Sept couleurs après la pluie
 hippopotame | Son nom veut dire cheval de rivière
 rhinocéros | Une corne sur le nez
 
+[Cuisine]
+thé | Trois minutes dans l'eau chaude
+sel | Il manque toujours quand on l'oublie
+pain | Il sort du four le matin
+pomme | Newton l'a bien reçue
+crêpe | On la fait sauter en février
+citron | Il fait grimacer
+fraise | Ses graines sont dehors
+gâteau | Il porte tes bougies une fois par an
+tomate | Un fruit chez les légumes
+fromage | La France en a des centaines
+salade | On la tourne, on ne la fatigue plus
+omelette | Il faut casser des œufs
+croissant | Une lune au beurre
+chocolat | Noir, au lait ou blanc
+baguette | Elle finit rarement entière
+moutarde | Elle monte au nez
+sandwich | Un comte qui n'aimait pas les fourchettes
+champignon | Il pousse au pied des arbres
+ratatouille | Un plat du sud, et un rat cuisinier
+bouillabaisse | La soupe de Marseille
+pamplemousse | Un gros agrume un peu amer
+pique-nique | Un repas par terre
+
