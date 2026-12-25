@@ -173,6 +173,23 @@ func (p *Partie) LireIndice() (Evenement, error) {
 	return Evenement{Type: "indice", Eteintes: 1}, nil
 }
 
+// Souffler éteint une bougie si le joueur a trop attendu (cauchemar)
+func (p *Partie) Souffler() (Evenement, error) {
+	if p.Statut != EnCours {
+		return Evenement{}, ErrFinie
+	}
+	if p.Souffle.IsZero() || maintenant().Before(p.Souffle) {
+		return Evenement{}, ErrPasEncore
+	}
+	p.relancerSouffle()
+	e := Evenement{Type: "vent"}
+	p.rater(&e, 1)
+	if e.Type == "rate" {
+		e.Type = "vent"
+	}
+	return e, nil
+}
+
 // Abandonner donne la partie à la créature
 func (p *Partie) Abandonner() (Evenement, error) {
 	if p.Statut != EnCours && p.Statut != Choix {

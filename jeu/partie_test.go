@@ -5,6 +5,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 )
 
 // partieAvec commence une partie avec un mot choisi
@@ -94,6 +95,30 @@ func TestIndice(t *testing.T) {
 	}
 	if partieAvec("chat", Facile).VuePublique().Indice == "" {
 		t.Error("en facile, l'indice est offert")
+	}
+}
+
+func TestVentDuCauchemar(t *testing.T) {
+	heure := time.Date(2026, 12, 25, 0, 0, 0, 0, time.UTC)
+	maintenant = func() time.Time { return heure }
+	defer func() { maintenant = time.Now }()
+
+	p := partieAvec("chat", Cauchemar)
+	if p.Bougies != 4 {
+		t.Error("le cauchemar commence avec 4 bougies")
+	}
+	if _, err := p.Souffler(); !errors.Is(err, ErrPasEncore) {
+		t.Error("trop tôt pour le vent")
+	}
+	heure = heure.Add(DelaiSouffle)
+	if e, err := p.Souffler(); err != nil || e.Type != "vent" || p.Bougies != 3 {
+		t.Error("le vent doit éteindre une bougie")
+	}
+	if _, err := p.Souffler(); !errors.Is(err, ErrPasEncore) {
+		t.Error("le compte à rebours doit recommencer")
+	}
+	if _, err := partieAvec("chat", Normal).Souffler(); !errors.Is(err, ErrPasEncore) {
+		t.Error("pas de vent en normal")
 	}
 }
 
