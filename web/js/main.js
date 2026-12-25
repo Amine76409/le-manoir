@@ -62,6 +62,7 @@ function dessinerMenu() {
     entree('Une nuit', 'Un mot, six bougies', () => panneaux.choisirNuit(etat.categories, commencer)),
     entree('Le mot du jour', fait ? 'Déjà joué, reviens demain' : 'Une seule chance par jour', () => commencer({ mode: 'jour' }), { disabled: fait }),
     entree('Duel', 'Ton ami écrit le mot, tu le trouves', () => panneaux.preparerDuel(commencer)),
+    entree('Comment jouer', 'Les règles en une minute', () => panneaux.montrerAide()),
     entree('Le carnet', 'Scores, chiffres et trophées', () => panneaux.montrerCarnet(etat, () => demanderNom(false))),
   ].filter(Boolean));
   $('#bonsoir').textContent = etat.pseudo ? `Bonsoir ${etat.pseudo}.` : '';
@@ -242,6 +243,7 @@ function pause() {
     reprendre: reprendreJeu,
     quitter: allerMenu,
     reglages: () => panneaux.montrerReglages(reglages, changerReglages, reprendreJeu),
+    aide: () => panneaux.montrerAide(reprendreJeu),
     abandonner: () => {
       panneaux.fermerPanneau();
       jouer('abandon');

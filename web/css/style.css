@@ -44,9 +44,9 @@ body:not([data-vue="menu"]) #menu, body:not([data-vue="jeu"]) #jeu { opacity: 0;
 #menu h1 { font-size: clamp(64px, 11vh, 124px); letter-spacing: -0.01em; text-shadow: 0 0 44px rgba(255, 150, 60, 0.45); }
 .accroche { max-width: 24em; margin: 10px 0 26px; font-size: 21px; color: #e6d5bd; }
 #choix { list-style: none; padding: 0; width: min(420px, 100%); }
-#choix button { width: 100%; text-align: left; background: none; border: 0; border-left: 3px solid #6d4b4b; border-radius: 0; padding: 8px 18px; transition: padding 0.18s, border-color 0.18s; }
+#choix button { width: 100%; text-align: left; background: none; border: 0; border-left: 3px solid #6d4b4b; border-radius: 0; padding: 6px 18px; transition: padding 0.18s, border-color 0.18s; }
 #choix button:hover:not(:disabled), #choix button:focus-visible { padding-left: 28px; border-color: var(--feu); background: linear-gradient(90deg, rgba(255, 171, 74, 0.2), transparent); }
-#choix strong { display: block; font: 600 30px/1.1 var(--titre); }
+#choix strong { display: block; font: 600 28px/1.1 var(--titre); }
 #choix small { font-size: 16.5px; color: var(--cendre); }
 #choix .reprendre { border-color: var(--feu); margin-bottom: 10px; }
 #choix .reprendre strong { color: var(--feu); }
@@ -144,6 +144,7 @@ input[type="range"] { accent-color: var(--feu); width: 180px; }
 small { color: var(--cendre); font-size: 16px; line-height: 1.3; display: block; }
 .erreur { color: #ffaca0; }
 .erreur:empty { display: none; }
+.regles { list-style: none; padding: 0; display: grid; gap: 14px; }
 .boutons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .liste-boutons { display: grid; gap: 10px; }
 .reglage { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 13px 0; }

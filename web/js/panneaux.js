@@ -95,9 +95,22 @@ export function confirmerRemplacement(continuer) {
   ]);
 }
 
-export function menuPause({ reprendre, quitter, abandonner, reglages }) {
+export function montrerAide(retour) {
+  const regle = (titre, texte) => creer('li', {}, creer('strong', { texte: titre }), creer('small', { texte }));
+  ouvrir('Comment jouer', [
+    creer('ul', { classe: 'regles' },
+      regle('Trouve le mot, lettre par lettre', 'Clique sur les lettres ou tape-les au clavier. É, È et E comptent pareil.'),
+      regle('Chaque erreur éteint une bougie', 'Le noir avance, et elle aussi. Sans bougie, c\'est fini.'),
+      regle('Tu connais le mot ? Écris-le', 'C\'est plus de points, mais une erreur éteint deux bougies.'),
+      regle('L\'indice coûte une bougie', 'Sauf en facile, où il est offert.'),
+      regle('Les objets', 'Tu les trouves dans l\'ascension. Chacun sert une seule fois.')),
+  ], { fermer: retour });
+}
+
+export function menuPause({ reprendre, quitter, abandonner, reglages, aide }) {
   ouvrir('Pause', [creer('div', { classe: 'liste-boutons' },
     bouton('Reprendre', 'button', () => { boite.close(); reprendre(); }),
+    creer('button', { type: 'button', texte: 'Comment jouer', onclick: aide }),
     creer('button', { type: 'button', texte: 'Réglages', onclick: reglages }),
     creer('button', { type: 'button', texte: 'Retour au menu (la partie est gardée)', onclick: quitter }),
     creer('button', { type: 'button', texte: 'Abandonner la partie', onclick: abandonner }))], { fermer: reprendre });
