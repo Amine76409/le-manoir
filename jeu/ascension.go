@@ -1,6 +1,9 @@
 package jeu
 
-import "slices"
+import (
+	"slices"
+	"strings"
+)
 
 // L'ascension : 7 pièces, de la cave au toit. Les mots sont de plus en plus longs
 // et les bougies éteintes restent éteintes.
@@ -86,10 +89,27 @@ func (p *Partie) UtiliserObjet(nom string) (Evenement, error) {
 			return Evenement{}, ErrInutile
 		}
 		p.Protege = true
+	case Miroir:
+		cachees := p.lettresCachees()
+		c := string(cachees[hasard(len(cachees))])
+		p.Lettres += c
+		e.Lettre = strings.ToUpper(c)
+		e.Nombre = strings.Count(Simplifier(p.Mot.Texte), c)
 	}
 
 	p.Objets = slices.Delete(p.Objets, place, place+1)
 	p.relancerSouffle()
 	p.verifierVictoire(&e)
 	return e, nil
+}
+
+// lettresCachees : les lettres du mot qu'il reste à trouver
+func (p *Partie) lettresCachees() []rune {
+	var liste []rune
+	for _, c := range Simplifier(p.Mot.Texte) {
+		if !p.jouee(c) && !slices.Contains(liste, c) {
+			liste = append(liste, c)
+		}
+	}
+	return liste
 }
