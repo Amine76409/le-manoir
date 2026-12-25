@@ -153,6 +153,17 @@ func (p *Partie) ProposerMot(texte string) (Evenement, error) {
 	return e, nil
 }
 
+// Abandonner donne la partie à la créature
+func (p *Partie) Abandonner() (Evenement, error) {
+	if p.Statut != EnCours && p.Statut != Choix {
+		return Evenement{}, ErrFinie
+	}
+	e := Evenement{Type: "abandon", Eteintes: p.Bougies, Fin: Defaite}
+	p.Bougies = 0
+	p.Statut = Defaite
+	return e, nil
+}
+
 // rater éteint des bougies, sauf si le sel protège le joueur
 func (p *Partie) rater(e *Evenement, nombre int) {
 	p.Serie = 0
