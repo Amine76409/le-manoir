@@ -1,0 +1,30 @@
+# Un mot par ligne : le mot | son indice
+# Pour ajouter une catégorie : [Son nom]
+
+[Manoir]
+clé | Elle ouvre la porte, si tu la trouves
+bois | Il craque la nuit
+cave | On y descend, on n'en remonte pas toujours
+rêve | Il devient mauvais vers trois heures
+crâne | La maison de tes idées
+ombre | Elle te suit sauf dans le noir
+hibou | Il tourne la tête presque derrière lui
+bougie | Il t'en reste combien ?
+miroir | Il te copie, normalement
+minuit | L'heure des douze coups
+potion | Elle bout dans le chaudron
+fantôme | Il traverse les murs sans demander
+grenier | Tout en haut, sous la poussière
+sorcière | Son balai ne sert pas au ménage
+araignée | Elle tisse dans les coins
+citrouille | On lui sculpte un sourire en octobre
+vampire | Il dort le jour, dans une boîte
+squelette | Il n'a que la peau, et encore
+cimetière | Le quartier le plus calme de la ville
+malédiction | Elle se transmet de génération en génération
+chandelier | Le colonel l'utilise dans la bibliothèque
+labyrinthe | Un fil aide à en sortir
+apparition | Elle surgit et disparaît
+somnambule | Il marche les yeux fermés
+chauve-souris | Elle dort la tête en bas
+
