@@ -153,6 +153,26 @@ func (p *Partie) ProposerMot(texte string) (Evenement, error) {
 	return e, nil
 }
 
+// LireIndice montre l'indice contre une bougie
+func (p *Partie) LireIndice() (Evenement, error) {
+	if p.Statut != EnCours {
+		return Evenement{}, ErrFinie
+	}
+	if p.IndiceLu {
+		return Evenement{}, ErrDejaIndice
+	}
+	if p.Mot.Indice == "" {
+		return Evenement{}, ErrPasDIndice
+	}
+	if p.Bougies < 2 {
+		return Evenement{}, ErrIndice
+	}
+	p.IndiceLu = true
+	p.Bougies--
+	p.relancerSouffle()
+	return Evenement{Type: "indice", Eteintes: 1}, nil
+}
+
 // Abandonner donne la partie à la créature
 func (p *Partie) Abandonner() (Evenement, error) {
 	if p.Statut != EnCours && p.Statut != Choix {

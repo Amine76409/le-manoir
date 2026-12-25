@@ -81,6 +81,22 @@ func TestMotEntier(t *testing.T) {
 	}
 }
 
+func TestIndice(t *testing.T) {
+	p := partieAvec("chat", Normal)
+	if p.VuePublique().Indice != "" {
+		t.Error("l'indice est caché au début")
+	}
+	if _, err := p.LireIndice(); err != nil || p.Bougies != 5 || p.VuePublique().Indice == "" {
+		t.Error("l'indice coûte une bougie")
+	}
+	if _, err := p.LireIndice(); !errors.Is(err, ErrDejaIndice) {
+		t.Error("on ne paie pas deux fois")
+	}
+	if partieAvec("chat", Facile).VuePublique().Indice == "" {
+		t.Error("en facile, l'indice est offert")
+	}
+}
+
 // Le plus important : le mot ne doit jamais partir vers le navigateur
 func TestLeMotResteSecret(t *testing.T) {
 	p := partieAvec("Citrouille", Normal)
