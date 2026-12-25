@@ -1,7 +1,9 @@
 package jeu
 
 import (
+	"encoding/json"
 	"errors"
+	"strings"
 	"testing"
 )
 
@@ -76,5 +78,29 @@ func TestMotEntier(t *testing.T) {
 	p.Bougies = 1
 	if _, err := p.ProposerMot("chat"); !errors.Is(err, ErrTropPeu) {
 		t.Error("il faut 2 bougies pour proposer un mot")
+	}
+}
+
+// Le plus important : le mot ne doit jamais partir vers le navigateur
+func TestLeMotResteSecret(t *testing.T) {
+	p := partieAvec("Citrouille", Normal)
+	p.JouerLettre("i")
+	p.JouerLettre("z")
+	texte, _ := json.Marshal(p.VuePublique())
+	if strings.Contains(strings.ToLower(string(texte)), "citrouille") {
+		t.Fatal("on peut lire le mot dans la réponse")
+	}
+	vues := 0
+	for _, c := range p.VuePublique().Cases {
+		if c.Lettre != "" {
+			vues++
+		}
+	}
+	if vues != 2 {
+		t.Errorf("2 lettres visibles, pas %d", vues)
+	}
+	p.Abandonner()
+	if p.VuePublique().Mot != "Citrouille" {
+		t.Error("à la fin, on montre le mot")
 	}
 }
