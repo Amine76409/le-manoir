@@ -3,6 +3,7 @@ package serveur
 import (
 	"fmt"
 	"io/fs"
+	"mime"
 	"net"
 	"net/http"
 	"strings"
@@ -15,6 +16,14 @@ import (
 type Serveur struct {
 	coffre *stockage.Coffre
 	aujour func() string // la date du jour, "2026-12-25"
+}
+
+// Windows se trompe parfois sur le type des fichiers : on le dit nous-mêmes
+func init() {
+	mime.AddExtensionType(".js", "text/javascript; charset=utf-8")
+	mime.AddExtensionType(".css", "text/css; charset=utf-8")
+	mime.AddExtensionType(".svg", "image/svg+xml")
+	mime.AddExtensionType(".woff2", "font/woff2")
 }
 
 // Nouveau prépare toutes les adresses du site
